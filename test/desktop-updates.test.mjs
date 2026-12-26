@@ -27,6 +27,7 @@ test('v7 security defaults prevent automatic downloads, install-on-quit, downgra
   const { updater, updates } = fixture();
   assert.equal(updates.status().state, 'idle');
   assert.equal(updater.autoDownload, false); assert.equal(updater.autoInstallEvent, 'manual');
+  assert.deepEqual(updater.crossOriginHeaders(['authorization', 'cookie', 'x-client']), []);
   assert.equal(updater.allowPrerelease, false); assert.equal(updater.allowDowngrade, false);
   assert.equal(updater.disableWebInstaller, true); assert.equal(updater.allowUnverifiedLinuxPackages, false);
   assert.deepEqual(updater.calls, []);

@@ -8,6 +8,11 @@ this computer. The app never listens to your microphone or reads your screen.
 The code is open source. Cloud account access remains subject to your Flusso
 plan, approved device scopes, and current server permissions.
 
+See [Flusso’s evidence index](https://flusso.stream/security) and
+[private reporting instructions](SECURITY.md). The separate [read-only client
+and offline result example](sdk/) run without installing Journal. They do not
+enable the listener or grant permission to trade.
+
 ## Download and open
 
 1. Download the installer for your computer from [desktop releases](https://github.com/Tok6Flow0/flusso-listener/releases): macOS (Apple silicon or Intel), Windows (ARM64 or x64), or Linux desktop (ARM64 or x64).
@@ -17,7 +22,7 @@ The standalone app includes its runtime. You do not install Node or Ollama.
 The full Flusso dashboard remains at [flusso.stream](https://flusso.stream).
 Choose the account control at the bottom left to connect, disconnect, open account settings, or check the app version and updates. Cloud access is optional.
 
-Version **0.2.0-preview.6** remains an unsigned preview. Review the release's platform requirements and signing status. Packaged preview builds check GitHub for newer signed preview manifests on launch and every few hours; when one is available, a corner **Update** prompt lets you download and restart—no manual redownload. Production builds use the same flow on the stable channel. Do not disable OS signature protections. See [desktop release details](docs/desktop-releases.md).
+Desktop installers are previews. A signed update manifest does not establish a native publisher identity. Review the release's platform requirements and signing status. Packaged preview builds check GitHub for newer signed preview manifests on launch and every few hours; when one is available, a corner **Update** prompt lets you download and restart—no manual redownload. Production builds use the same flow on the stable channel. Do not disable OS signature protections. See [desktop release details](docs/desktop-releases.md).
 
 Use an unlocked OS credential store: macOS Keychain, Windows Credential Manager,
 or Linux Secret Service (GNOME Keyring or KWallet). On Ubuntu 24.04, use the DEB

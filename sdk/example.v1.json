@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "synthetic",
+  "windowStartUtc": "2026-12-01T00:00:00Z",
+  "asOfUtc": "2026-12-02T00:00:00Z",
+  "hasMore": false,
+  "expectedRows": 1,
+  "rows": [
+    {
+      "id": "example-close",
+      "quality": "fresh",
+      "priced": true,
+      "currency": "USD",
+      "basis": "beforeSlippage",
+      "grossCents": 1200,
+      "fundingCents": 200,
+      "feeCents": 300,
+      "slippageCents": 100
+    }
+  ]
+}

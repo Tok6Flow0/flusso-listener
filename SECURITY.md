@@ -1,8 +1,11 @@
 # Security boundary
 
-Report a vulnerability privately through the security contact listed on
-[Flusso](https://flusso.stream). Do not put credentials or private Journal data
-in a public issue.
+Contact [Flusso Security](https://flusso.stream/support) privately or
+[submit a private advisory](https://github.com/Tok6Flow0/flusso-listener/security/advisories/new).
+Flusso Security aims to acknowledge reports within two business days.
+Include the app version, platform, impact and synthetic reproduction steps.
+Keep keys, session data, raw logs and Journal entries out of reports and public issues.
+See [Flusso’s evidence and review limits](https://flusso.stream/security).
 
 The local OS account is trusted. The listener has no shell, arbitrary HTTP,
 browser, microphone, or screen tool available to the model. Its only model
@@ -75,5 +78,6 @@ signing/notarization and prerelease tooling limits are documented in
 
 Development access, Aaron-owned governance, secret checks and required external
 GitHub controls are documented in [security-onboarding.md](docs/security-onboarding.md).
-The desktop update private key is release authority, never a developer or test
-credential. Its public verification material is intentionally distributed.
+Require a second reviewer before releasing changes to signing, update sources
+or network access. The desktop update private key is release authority, never
+a developer or test credential. Its public verification material is intentionally distributed.

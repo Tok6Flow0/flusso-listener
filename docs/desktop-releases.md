@@ -27,13 +27,13 @@ Never disable the Chromium sandbox or the operating system's security controls.
 
 ## Preview status
 
-Electron is pinned to stable `44.7.0`, which embeds Node `24.21.0`.
+Electron is pinned to stable `44.13.3`, which embeds Node `24.24.0`.
 The bundled llama.cpp runtime requires macOS `13.3`, which sets the app's
 minimum above Electron's own macOS `13.0` requirement.
-The signed-manifest tooling is pinned to `electron-builder 27.0.0-alpha.10` and
-`electron-updater 7.0.0-alpha.9`. Those two packages are prereleases, so production
+The signed-manifest tooling is pinned to `electron-builder 27.0.0-alpha.18` and
+`electron-updater 7.0.0-alpha.17`. Those two packages are prereleases, so production
 publishing is blocked until stable versions are deliberately adopted and tested.
-See the official [Electron release](https://releases.electronjs.org/release/v44.7.0)
+See the official [Electron release](https://releases.electronjs.org/release/v44.13.3)
 and [builder v27 migration notes](https://www.electron.build/docs/migration/v27-breaking-changes/).
 
 Preview installers are not Apple-notarized or Microsoft-signed. The operating
@@ -142,3 +142,38 @@ check submits a real trade.
 Linux CI installs the DEB and runs the installed application with sandboxing
 enabled. The optional AppImage is built and checked against its signed update
 manifest, but is not the Linux runtime smoke-test target.
+
+## Check a release before installation
+
+For releases built with the provenance workflow, find the full commit for
+the protected tag, its review and the successful Desktop release run. Confirm
+the publisher is Tok6Flow0/flusso-listener. Download the installer, its
+platform's SPDX file and SHA256SUMS from that release. In a clean directory,
+using GitHub CLI and GNU coreutils, substitute that reviewed commit and the
+actual filename.
+
+```sh
+commit='<full reviewed commit>'
+file='<installer filename>'
+for asset in SHA256SUMS "$file" Journal-*.spdx.json; do
+  gh attestation verify "$asset" --repo Tok6Flow0/flusso-listener \
+    --source-digest "$commit" \
+    --signer-workflow Tok6Flow0/flusso-listener/.github/workflows/desktop-release.yml || exit 1
+done
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+Check that each downloaded file is explicitly listed as OK. Appending one byte
+to a disposable copy must cause verification to fail. Never run the copy.
+The inventory covers installed production npm dependencies for that platform.
+Check the separately pinned Electron and inference runtime inputs and their
+notices too. The attestation ties a digest to a GitHub workflow. It cannot
+prove native publisher identity, reproduce the build or validate hosted code.
+Earlier releases may lack this evidence. If any check is missing or fails,
+stop before installing and [report privately](../SECURITY.md).
+
+Changes to signing, update sources or network access require a second reviewer
+before publication. Only approved main or release tag jobs may use the signing
+environment. Pull requests run unprivileged tests. Record reviewer, source,
+tag and platform checks before approval. Preserve failed checks and issue a
+new version for corrections. Never replace a published file.

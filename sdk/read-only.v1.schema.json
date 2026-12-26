@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flusso read-only preview v1 · tools/call params",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "arguments"
+  ],
+  "properties": {
+    "name": {
+      "const": "read_flusso"
+    },
+    "arguments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operationId",
+        "pathParameters",
+        "query",
+        "detail"
+      ],
+      "properties": {
+        "operationId": {
+          "const": "getTradingAccountResource"
+        },
+        "pathParameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "resource"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
+            },
+            "resource": {
+              "const": "performance-series"
+            }
+          }
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dashboard",
+            "window",
+            "timeZone"
+          ],
+          "properties": {
+            "dashboard": {
+              "const": "performance"
+            },
+            "window": {
+              "const": "30d"
+            },
+            "timeZone": {
+              "const": "UTC"
+            }
+          }
+        },
+        "detail": {
+          "const": "full"
+        }
+      }
+    }
+  }
+}

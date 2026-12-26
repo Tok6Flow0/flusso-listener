@@ -1,0 +1,44 @@
+{
+  "request": {
+    "name": "read_flusso",
+    "arguments": {
+      "operationId": "getTradingAccountResource",
+      "pathParameters": {
+        "id": "11111111-1111-4111-8111-111111111111",
+        "resource": "performance-series"
+      },
+      "query": {
+        "dashboard": "performance",
+        "window": "30d",
+        "timeZone": "UTC"
+      },
+      "detail": "full"
+    }
+  },
+  "response": {
+    "operationId": "getTradingAccountResource",
+    "ok": true,
+    "status": 200,
+    "outcome": "succeeded",
+    "result": {
+      "dashboard": "performance",
+      "accountId": "11111111-1111-4111-8111-111111111111",
+      "scopeType": "account",
+      "scopeId": "all",
+      "quality": "fresh",
+      "asOfUtc": "2026-12-02T00:00:00Z",
+      "reconciliationStatus": "fresh",
+      "quarantinedCount": 0,
+      "timeZone": "UTC",
+      "endPartial": false,
+      "window": {
+        "key": "30d",
+        "basis": "net",
+        "covered": true,
+        "startDate": "2026-11-02",
+        "endDate": "2026-12-01",
+        "netUsd": 10
+      }
+    }
+  }
+}

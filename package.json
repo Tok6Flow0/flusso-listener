@@ -28,10 +28,15 @@
   },
   "dependencies": {
     "@napi-rs/keyring": "2.1.1",
-    "electron-updater": "7.0.0-alpha.9"
+    "electron-updater": "7.0.0-alpha.17"
   },
   "devDependencies": {
-    "electron": "44.7.0",
-    "electron-builder": "27.0.0-alpha.10"
+    "electron": "44.13.3",
+    "electron-builder": "27.0.0-alpha.18"
+  },
+  "overrides": {
+    "node-gyp": {
+      "tar": "8.2.1"
+    }
   }
 }

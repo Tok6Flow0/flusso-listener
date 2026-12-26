@@ -222,7 +222,8 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const receipts = readFileSync(process.env.FLUSSO_DESKTOP_SMOKE_FILE, 'utf8').split('\n').flatMap(line => { try { return [JSON.parse(line)]; } catch { return []; } });
-          const receipt = receipts.find(r => r.smoke === 'passed' && r.runtime === 'b11559' && r.electron === '44.7.0' && r.node === '24.21.0' && r.platform === process.platform && r.arch === process.arch);
+          const electron = JSON.parse(readFileSync('package.json', 'utf8')).devDependencies.electron;
+          const receipt = receipts.find(r => r.smoke === 'passed' && r.runtime === 'b11559' && r.electron === electron && r.node === '24.24.0' && r.platform === process.platform && r.arch === process.arch);
           if (!receipt) throw new Error('Packaged app did not produce the required native smoke receipt.');
           console.log(JSON.stringify({ smoke: receipt.smoke, runtime: receipt.runtime, electron: receipt.electron, node: receipt.node, platform: receipt.platform, arch: receipt.arch }));
           console.log('Packaged Electron, SQLite, keyring and inference runtime smoke passed.');
@@ -244,11 +245,15 @@ jobs:
           $installers = @(Get-ChildItem dist -Filter *.exe)
           if ($installers.Count -eq 0) { throw 'Missing Windows installer.' }
           foreach ($file in $installers) { if ((Get-AuthenticodeSignature $file.FullName).Status -ne 'Valid') { throw 'Installer Authenticode verification failed.' } }
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - name: Inventory installed production npm packages
+        shell: bash
+        run: npm sbom --sbom-format=spdx --omit=dev > "dist/Journal-${{ matrix.platform }}-${{ matrix.arch }}.spdx.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-${{ matrix.platform }}-${{ matrix.arch }}
           if-no-files-found: error
           path: |
+            dist/*.spdx.json
             dist/*.dmg
             dist/*.zip
             dist/*.exe
@@ -271,12 +276,31 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
+      attestations: write
+      id-token: write
     steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: desktop-*
           merge-multiple: true
           path: release-assets
+      - name: Check the release set and record its digests
+        working-directory: release-assets
+        run: |
+          for file in Journal-{darwin,linux,win32}-{arm64,x64}.spdx.json; do
+            test -s "$file" && test ! -L "$file" || exit 1
+          done
+          for ext in dmg zip exe AppImage deb yml; do
+            set -- *."$ext"
+            if [ "$ext" = yml ]; then test "$#" -eq 6; else test "$#" -eq 2; fi
+          done
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'release-assets/*'
+          create-storage-record: false
       - name: Publish the complete release
         env:
           GH_TOKEN: ${{ github.token }}

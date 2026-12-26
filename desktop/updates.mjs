@@ -29,6 +29,8 @@ export function createUpdates({
     state = { ...value };
     onChange({ ...state });
   };
+  // Public release redirects never need the caller's headers.
+  updater.crossOriginHeaders = () => [];
   updater.autoDownload = false;
   updater.autoInstallEvent = 'manual';
   updater.allowPrerelease = Boolean(preview);
